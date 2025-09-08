@@ -685,6 +685,7 @@ var _clientDefault = parcelHelpers.interopDefault(_client);
 // Footer
 function Card(props) {
     return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "card",
         style: {
             border: "2px solid black",
             padding: "2px"
@@ -757,7 +758,7 @@ const arr = [
         Offer: "30-60%Off"
     },
     {
-        cloth: "Patloon",
+        cloth: "jeans",
         Offer: "11-40%Off"
     },
     {
@@ -767,42 +768,185 @@ const arr = [
     {
         cloth: "Shirt",
         Offer: "10-20%Off"
+    },
+    {
+        cloth: "jacket",
+        Offer: "15-25%Off"
     }
 ];
-function App() {
-    return(// Header
-    // Body
-    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
-        style: {
-            display: "flex",
-            gap: "10px",
-            flexWrap: "wrap"
-        },
-        children: arr.map((value, index)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Card, {
-                cloth: value.cloth,
-                offer: value.Offer
-            }, index, false, {
+function Header() {
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+        className: "heading",
+        children: [
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("img", {
+                className: "images",
+                src: "data:image/jpeg;base64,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",
+                height: "80px",
+                width: "80px"
+            }, void 0, false, {
                 fileName: "app.js",
-                lineNumber: 50,
-                columnNumber: 9
-            }, this))
+                lineNumber: 38,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                className: "options",
+                children: [
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                        className: "but",
+                        children: "Men"
+                    }, void 0, false, {
+                        fileName: "app.js",
+                        lineNumber: 45,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                        className: "but",
+                        children: "Women"
+                    }, void 0, false, {
+                        fileName: "app.js",
+                        lineNumber: 46,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                        className: "but",
+                        children: "Kids"
+                    }, void 0, false, {
+                        fileName: "app.js",
+                        lineNumber: 47,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                        className: "but",
+                        children: "Beauty"
+                    }, void 0, false, {
+                        fileName: "app.js",
+                        lineNumber: 48,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                        className: "but",
+                        children: "Studio"
+                    }, void 0, false, {
+                        fileName: "app.js",
+                        lineNumber: 49,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "app.js",
+                lineNumber: 44,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("input", {
+                type: "text",
+                className: "search-bar",
+                placeholder: "Search of products,brands and more"
+            }, void 0, false, {
+                fileName: "app.js",
+                lineNumber: 51,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                className: "Profile",
+                children: [
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                        className: "pro",
+                        children: "Profile"
+                    }, void 0, false, {
+                        fileName: "app.js",
+                        lineNumber: 57,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                        className: "pro",
+                        children: "Wishlist"
+                    }, void 0, false, {
+                        fileName: "app.js",
+                        lineNumber: 58,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                        className: "pro",
+                        children: "Bag"
+                    }, void 0, false, {
+                        fileName: "app.js",
+                        lineNumber: 59,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "app.js",
+                lineNumber: 56,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
+        fileName: "app.js",
+        lineNumber: 37,
+        columnNumber: 5
+    }, this);
+}
+_c1 = Header;
+function Footer() {
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("img", {
+        className: "footer-img",
+        src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwf9UdVgE6eQc3eGdu0AhBbTDh8XC4PCCOeQ&s"
     }, void 0, false, {
         fileName: "app.js",
-        lineNumber: 39,
+        lineNumber: 66,
         columnNumber: 5
-    }, this));
+    }, this);
 }
-_c1 = App;
+_c2 = Footer;
+function App() {
+    return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _jsxDevRuntime.Fragment), {
+        children: [
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Header, {}, void 0, false, {
+                fileName: "app.js",
+                lineNumber: 75,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
+                className: "middle",
+                style: {
+                    display: "flex",
+                    gap: "10px",
+                    flexWrap: "wrap"
+                },
+                children: arr.map((value, index)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Card, {
+                        cloth: value.cloth,
+                        offer: value.Offer
+                    }, index, false, {
+                        fileName: "app.js",
+                        lineNumber: 90,
+                        columnNumber: 11
+                    }, this))
+            }, void 0, false, {
+                fileName: "app.js",
+                lineNumber: 76,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(Footer, {}, void 0, false, {
+                fileName: "app.js",
+                lineNumber: 93,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true);
+}
+_c3 = App;
 // [<Card/>,<Card/>,<Card/>,<Card/>,<Card/>,<Card/>]
 const Root = (0, _clientDefault.default).createRoot(document.getElementById("root"));
 Root.render(/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(App, {}, void 0, false, {
     fileName: "app.js",
-    lineNumber: 60,
+    lineNumber: 101,
     columnNumber: 13
 }, undefined));
-var _c, _c1;
+var _c, _c1, _c2, _c3;
 $RefreshReg$(_c, "Card");
-$RefreshReg$(_c1, "App");
+$RefreshReg$(_c1, "Header");
+$RefreshReg$(_c2, "Footer");
+$RefreshReg$(_c3, "App");
 
   $parcel$ReactRefreshHelpers$5fe5.postlude(module);
 } finally {
