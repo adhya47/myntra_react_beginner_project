@@ -688,12 +688,41 @@ var _footerJs = require("./component/footer.js");
 var _footerJsDefault = parcelHelpers.interopDefault(_footerJs);
 var _dataJs = require("./utils/data.js");
 var _dataJsDefault = parcelHelpers.interopDefault(_dataJs);
+var _s = $RefreshSig$();
 function App() {
+    _s();
+    let [A, setA] = (0, _react.useState)((0, _dataJsDefault.default));
+    function sortArray() {
+        A.sort((a, b)=>a.price - b.price);
+        setA([
+            ...A
+        ]);
+    }
+    function priceabove5000() {
+        const B = (0, _dataJsDefault.default).filter((value)=>value.price > 5000);
+        setA(B);
+    }
     return /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _jsxDevRuntime.Fragment), {
         children: [
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _headerJsDefault.default), {}, void 0, false, {
                 fileName: "src/app.js",
-                lineNumber: 10,
+                lineNumber: 19,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                onClick: sortArray,
+                children: "Sort By Price"
+            }, void 0, false, {
+                fileName: "src/app.js",
+                lineNumber: 20,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("button", {
+                onClick: priceabove5000,
+                children: "Price above 5000"
+            }, void 0, false, {
+                fileName: "src/app.js",
+                lineNumber: 21,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("div", {
@@ -703,33 +732,35 @@ function App() {
                     gap: "10px",
                     flexWrap: "wrap"
                 },
-                children: (0, _dataJsDefault.default).map((value, index)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _cardJsDefault.default), {
+                children: A.map((value, index)=>/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _cardJsDefault.default), {
                         cloth: value.cloth,
-                        offer: value.Offer
+                        offer: value.Offer,
+                        price: value.price
                     }, index, false, {
                         fileName: "src/app.js",
-                        lineNumber: 25,
+                        lineNumber: 36,
                         columnNumber: 11
                     }, this))
             }, void 0, false, {
                 fileName: "src/app.js",
-                lineNumber: 11,
+                lineNumber: 22,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)((0, _footerJsDefault.default), {}, void 0, false, {
                 fileName: "src/app.js",
-                lineNumber: 28,
+                lineNumber: 44,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true);
 }
+_s(App, "KvbpkcFmdPfExhYzn6pd5LtTqj0=");
 _c = App;
 // [<Card/>,<Card/>,<Card/>,<Card/>,<Card/>,<Card/>]
 const Root = (0, _clientDefault.default).createRoot(document.getElementById("root"));
 Root.render(/*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)(App, {}, void 0, false, {
     fileName: "src/app.js",
-    lineNumber: 36,
+    lineNumber: 52,
     columnNumber: 13
 }, undefined));
 var _c;
@@ -740,7 +771,7 @@ $RefreshReg$(_c, "App");
   globalThis.$RefreshReg$ = prevRefreshReg;
   globalThis.$RefreshSig$ = prevRefreshSig;
 }
-},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-dom/client":"hrvwu","./component/card.js":"2JDAW","./component/header.js":"dpd6e","./component/footer.js":"DYnjd","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi","./utils/data.js":"g2h7q"}],"dVPUn":[function(require,module,exports,__globalThis) {
+},{"react/jsx-dev-runtime":"dVPUn","react":"jMk1U","react-dom/client":"hrvwu","./component/card.js":"2JDAW","./component/header.js":"dpd6e","./component/footer.js":"DYnjd","./utils/data.js":"g2h7q","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","@parcel/transformer-react-refresh-wrap/lib/helpers/helpers.js":"7h6Pi"}],"dVPUn":[function(require,module,exports,__globalThis) {
 'use strict';
 module.exports = require("ee51401569654d91");
 
@@ -16187,10 +16218,17 @@ function Card(props) {
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
-                        children: "Shop Now"
+                        children: props.price
                     }, void 0, false, {
                         fileName: "src/component/card.js",
                         lineNumber: 12,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, _jsxDevRuntime.jsxDEV)("h2", {
+                        children: "Shop Now"
+                    }, void 0, false, {
+                        fileName: "src/component/card.js",
+                        lineNumber: 13,
                         columnNumber: 9
                     }, this)
                 ]
@@ -18694,35 +18732,43 @@ parcelHelpers.defineInteropFlag(exports);
 const arr = [
     {
         cloth: "Tshirt",
-        Offer: "20-40%Off"
+        Offer: "20-40%Off",
+        price: 2000
     },
     {
         cloth: "Pant",
-        Offer: "30-50%Off"
+        Offer: "30-50%Off",
+        price: 4000
     },
     {
         cloth: "Skirt",
-        Offer: "10-20%Off"
+        Offer: "10-20%Off",
+        price: 5500
     },
     {
         cloth: "Kurta",
-        Offer: "30-60%Off"
+        Offer: "30-60%Off",
+        price: 7000
     },
     {
         cloth: "jeans",
-        Offer: "11-40%Off"
+        Offer: "11-40%Off",
+        price: 1000
     },
     {
         cloth: "Shoes",
-        Offer: "40-60%Off"
+        Offer: "40-60%Off",
+        price: 4000
     },
     {
         cloth: "Shirt",
-        Offer: "10-20%Off"
+        Offer: "10-20%Off",
+        price: 7000
     },
     {
         cloth: "jacket",
-        Offer: "15-25%Off"
+        Offer: "15-25%Off",
+        price: 2500
     }
 ];
 exports.default = arr;
